@@ -91,6 +91,8 @@ modules:
       # The source has to be private due to agreements with copyright holders of content being included by end users
       - mkdir /app/dictionary-app-builder
       - tar xf dictionary-app-builder.tgz -C /app/dictionary-app-builder
+      # TEMP: fix metainfo.xml
+      - python3 fix-metainfo.py /app/dictionary-app-builder/flatpak/org.sil.dictionary-app-builder.metainfo.xml
       # Icons, desktop entry, metainfo and runner script
       - install -Dm644 /app/dictionary-app-builder/app-icons/dictionary-app-builder.png
         /app/share/icons/hicolor/128x128/apps/org.sil.dictionary-app-builder.png
@@ -114,6 +116,10 @@ modules:
           - exec /app/jre/bin/java -Djava.io.tmpdir="/var/tmp" --module-path "/app/lib/openjfx"
             --add-modules javafx.web,javafx.fxml,javafx.swing,javafx.media --add-opens=javafx.fxml/javafx.fxml=ALL-UNNAMED
             -jar /app/dictionary-app-builder/bin/dictionary-app-builder.jar "$@"
+      # TEMP: AppStream metainfo workaround
+      - type: file
+        path: scripts/fix-metainfo.py
+        dest-filename: fix-metainfo.py
       # App Builder prebuilt binaries (updated by flathubbot via x-checker-data)
       - type: file
         only-arches:
