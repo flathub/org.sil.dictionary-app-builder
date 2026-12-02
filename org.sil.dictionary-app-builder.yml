@@ -31,8 +31,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/ThomasDickey/xterm-snapshots.git
-        tag: xterm-410
-        commit: 6380a3eaed857c182ea6cfa78cd706966b2628d0
+        tag: xterm-413
+        commit: 517713af0e45745f7405d8d3154e00fcc625c6b2
         x-checker-data:
           type: anitya
           project-id: 5272
